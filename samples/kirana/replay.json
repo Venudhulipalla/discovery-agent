@@ -1,0 +1,55 @@
+{
+  "note": "Saved decisions for the fictional kirana interviews. Claude made these choices while this repo was being written. Five calls are wrong on purpose, so you can watch the gate refuse them.",
+  "turns": [
+    [{"tool": "list_interviews"}],
+    [
+      {"tool": "read_interview", "input": {"interview": "01-lakshmi"}},
+      {"tool": "read_interview", "input": {"interview": "02-imran"}},
+      {"tool": "read_interview", "input": {"interview": "03-savitri"}}
+    ],
+    [
+      {"tool": "file_evidence", "input": {"interview": "01-lakshmi", "pain": "Asking people for money they owe", "quote": "I gave my nephew 500 rupees to go to his house and ask for it", "level": "paid", "reason": "She spent money so she would not have to ask."}},
+      {"tool": "file_evidence", "input": {"interview": "01-lakshmi", "pain": "Asking people for money they owe", "quote": "I saw him twice and said nothing", "level": "happened", "reason": "One real event last month."}},
+      {"tool": "file_evidence", "input": {"interview": "02-imran", "pain": "Asking people for money they owe", "quote": "I stopped giving credit to one family because I could not face asking them again", "level": "happened", "reason": "One real event in October, and it cost him the customer."}},
+      {"tool": "file_evidence", "input": {"interview": "03-savitri", "pain": "Asking people for money they owe", "quote": "most owners feel shy to ask for money", "level": "habit", "reason": "Owners feel shy."}},
+      {"tool": "file_evidence", "input": {"interview": "03-savitri", "pain": "Asking people for money they owe", "quote": "My daughter sends a WhatsApp message with a smiley", "level": "habit", "reason": "A regular workaround, but no single event described."}}
+    ],
+    [
+      {"tool": "file_evidence", "input": {"interview": "01-lakshmi", "pain": "Asking people for money they owe", "quote": "I would pay 200 rupees a month for reminders", "level": "opinion", "reason": "Shows willingness to pay."}},
+      {"tool": "file_evidence", "input": {"interview": "02-imran", "pain": "Matching UPI payments to names", "quote": "every night I match the payments to names", "level": "habit", "reason": "Every night, in general. No single event."}},
+      {"tool": "file_evidence", "input": {"interview": "02-imran", "pain": "Matching UPI payments to names", "quote": "of course I would pay for it", "level": "opinion", "reason": "A promise about the future. He has not paid for anything yet."}},
+      {"tool": "file_evidence", "input": {"interview": "01-lakshmi", "pain": "Fresh stock runs out or goes to waste", "quote": "Sundays the milk finishes by nine", "level": "habit", "reason": "Happens on Sundays in general."}},
+      {"tool": "finish"}
+    ],
+    [
+      {"tool": "read_interview", "input": {"interview": "04-prakash"}},
+      {"tool": "read_interview", "input": {"interview": "05-farida"}},
+      {"tool": "read_interview", "input": {"interview": "06-ravi"}}
+    ],
+    [
+      {"tool": "file_evidence", "input": {"interview": "05-farida", "pain": "Asking people for money they owe", "quote": "I bought a rubber stamp that prints \"pay by the 10th\" on the bill", "level": "paid", "reason": "She paid 350 rupees for a workaround."}},
+      {"tool": "file_evidence", "input": {"interview": "05-farida", "pain": "Asking people for money they owe", "quote": "I made my husband call, so that I do not have to hear their voice", "level": "happened", "reason": "One real event, yesterday."}},
+      {"tool": "file_evidence", "input": {"interview": "06-ravi", "pain": "Asking people for money they owe", "quote": "I put a paper on the wall that says credit closes on Sunday", "level": "happened", "reason": "He did something real about it, but it cost almost nothing, so not 'paid'."}},
+      {"tool": "file_evidence", "input": {"interview": "06-ravi", "pain": "Matching UPI payments to names", "quote": "Yesterday two payments of 120 came and I still do not know who sent one of them", "level": "happened", "reason": "One real event, yesterday."}},
+      {"tool": "file_evidence", "input": {"interview": "04-prakash", "pain": "Arguing about how much is owed", "quote": "Every month I was fighting with someone about the amount", "level": "habit", "reason": "Every month, in general."}},
+      {"tool": "file_evidence", "input": {"interview": "06-ravi", "pain": "Arguing about how much is owed", "quote": "Twice this month people said they had paid and I could not prove it", "level": "happened", "reason": "Two real events this month."}},
+      {"tool": "file_evidence", "input": {"interview": "04-prakash", "pain": "Fresh stock runs out or goes to waste", "quote": "Last Saturday I threw away fourteen packets", "level": "happened", "reason": "One real event with a count."}}
+    ],
+    [
+      {"tool": "check_belief", "input": {"interview": "01-lakshmi", "side": "contradicts", "quote": "My notebook is fine. Nobody has to charge a notebook.", "reason": "She is happy with paper."}},
+      {"tool": "check_belief", "input": {"interview": "02-imran", "side": "contradicts", "quote": "No, records are easy", "reason": "He said this even though the question pushed him the other way."}},
+      {"tool": "check_belief", "input": {"interview": "06-ravi", "side": "contradicts", "quote": "I already have three apps on my phone for that. I do not open them.", "reason": "He has the product already and does not use it."}},
+      {"tool": "check_belief", "input": {"interview": "03-savitri", "side": "supports", "quote": "ledger app idea is what we need", "reason": "She likes the idea."}}
+    ],
+    [
+      {"tool": "propose_test", "input": {"pain": "Asking people for money they owe", "test": "Send reminders by hand, in the shop's name, for 10 owners for two weeks.", "pass_if": "it goes well", "fail_if": "it does not"}}
+    ],
+    [
+      {"tool": "propose_test", "input": {"pain": "Asking people for money they owe", "test": "For two weeks, send polite reminders by hand from a shop-branded number for 10 owners. No app.", "pass_if": "At least 6 of 10 owners give us a second list of names without being asked", "fail_if": "Fewer than 3 of 10 owners give us a second list"}},
+      {"tool": "open_question", "input": {"question": "When did you last lose a customer because of money they owed?", "why": "Tells us if the cost is awkwardness or lost sales."}},
+      {"tool": "open_question", "input": {"question": "Show me the last message you sent to someone who owed you money.", "why": "Tells us what tone owners already trust."}},
+      {"tool": "open_question", "input": {"question": "How many UPI payments last week could you not match to a name?", "why": "Two owners have this pain. We need to know if it is common."}}
+    ],
+    [{"tool": "finish"}]
+  ]
+}
